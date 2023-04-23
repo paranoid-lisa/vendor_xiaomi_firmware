@@ -1,16 +1,17 @@
-# android_vendor_xiaomi_lisa-firmware
+# proprietary_vendor_xiaomi_firmware
 
-Firmware images for Xiaomi 11 Lite NE (lisa), to include in custom ROM builds.
+Stock firmware images for a bunch of Xiaomi devices, to include custom ROM builds.
 
-**Current version**: fw_lisa_miui_LISAGlobal_V14.0.3.0.TKOMIXM_cc00db9894_13.0
+### Supported devices
+* Xiaomi 11 Lite NE (lisa)
 
 ### How to use?
 
-1. Clone this repo to `vendor/xiaomi/lisa-firmware`
+1. Clone this repo to `vendor/xiaomi/firmware`
 
-2. Include it from `BoardConfig.mk` in device tree:
+2. Inherit the appropriate firmware from `device.mk`, for example:
 
 ```
 # Firmware
--include vendor/xiaomi/lisa-firmware/BoardConfigVendor.mk
+$(call inherit-product-if-exists, vendor/xiaomi/firmware/lisa/config.mk)
 ```

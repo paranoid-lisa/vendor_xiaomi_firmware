@@ -7,12 +7,10 @@
 LOCAL_PATH := $(call my-dir)
 
 ifeq ($(TARGET_DEVICE),lisa)
+ifneq ($(FIRMWARE_IMAGES),)
 
-$(info Including firmware for lisa...)
-
-FIRMWARE_IMAGES := $(wildcard $(LOCAL_PATH)/images/*)
-
-$(foreach f, $(notdir $(FIRMWARE_IMAGES)), \
+$(foreach f, $(FIRMWARE_IMAGES), \
     $(call add-radio-file,images/$(f)))
 
+endif
 endif
